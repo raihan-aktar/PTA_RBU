@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Mobile App Optimization Meta Tags -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#f4ede4">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="mobile-web-app-capable" content="yes">
+    
+    <title>PageTrotter Academy - Home</title>
+    
+    <!-- Favicon & App Icons -->
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <!-- Google Fonts for Ray Aesthetic (Calligraphic Serif + Old Style Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Eczar:wght@400;600;700;800&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        ray: ['Eczar', 'serif'],
+                        body: ['Lora', 'serif'],
+                    },
+                    colors: {
+                        ink: '#1a1a1a',
+                        parchment: '#f4ede4',
+                        paper: '#fcf9f2',
+                        terracotta: '#c0392b',
+                        mustard: '#d4ac0d',
+                        bengalblue: '#1f3a5e',
+                        forest: '#2e4a3d',
+                        darkpaper: '#2a2a2a',
+                        darkink: '#e6dfd3'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom scrollbar for webkit */
+        .custom-scrollbar::-webkit-scrollbar { height: 6px; width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #e5e0d8; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #1a1a1a; }
+        
+        .dark .custom-scrollbar::-webkit-scrollbar-track { background: #333; }
+        .dark .custom-scrollbar::-webkit-scrollbar-thumb { background: #e6dfd3; }
+
+        /* Horizontal Scroll Hide */
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        * { -webkit-tap-highlight-color: transparent; }
+
+        /* --- Satyajit Ray Art Style --- */
+        body {
+            /* Vintage paper texture background */
+            background-color: #f4ede4;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E");
+            color: #1a1a1a;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            overscroll-behavior-y: none;
+        }
+
+        /* Vintage Print Block Cards */
+        .ray-card {
+            background: #fcf9f2;
+            border: 2px solid #1a1a1a;
+            box-shadow: 4px 4px 0 #1a1a1a;
+            border-radius: 2px;
+            transition: all 0.15s ease;
+            position: relative;
+        }
+        .ray-card:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0 #1a1a1a;
+        }
+
+        /* --- Dark Mode Overrides --- */
+        .dark body {
+            background-color: #1c1c1c;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+            color: #e6dfd3;
+        }
+        .dark .ray-card { 
+            background-color: #2a2a2a; 
+            border-color: #e6dfd3; 
+            box-shadow: 4px 4px 0 #e6dfd3; 
+        }
+        .dark .ray-card:active {
+            box-shadow: 2px 2px 0 #e6dfd3; 
+        }
+        
+        .ray-title {
+            text-shadow: 1px 1px 0px rgba(0,0,0,0.2);
+        }
+
+        /* --- Tactile Interactive Icons --- */
+        button i[class^="fa"], a i[class^="fa"], .group i[class^="fa"], .cursor-pointer i[class^="fa"] {
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
+            transform-origin: center;
+        }
+
+        button:hover i[class^="fa"], a:hover i[class^="fa"], .group:hover i[class^="fa"], .cursor-pointer:hover i[class^="fa"],
+        button:active i[class^="fa"], a:active i[class^="fa"], .group:active i[class^="fa"], .cursor-pointer:active i[class^="fa"] {
+            transform: scale(0.8) translateY(2px);
+            opacity: 0.85;
+        }
+
+        button:active i[class^="fa"], a:active i[class^="fa"], .group:active i[class^="fa"], .cursor-pointer:active i[class^="fa"] {
+            transform: scale(0.65) translateY(4px) !important;
+            opacity: 0.6;
+            transition-duration: 0.1s;
+        }
+
+        /* Animations */
+        @keyframes fade-in-up {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .animate-fade-in {
+            animation: fade-in-up 0.6s ease-out forwards;
+        }
+
+        @keyframes fade-in {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .animate-fade-in-simple {
+            animation: fade-in 0.3s ease-out forwards;
+        }
+        
+        /* Background Text Marquee */
+        @keyframes scroll-left {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-scroll {
+            animation: scroll-left 185s linear infinite; 
+        }
+
+        /* Loading Screen Animation */
+        @keyframes stamp {
+            0% { transform: scale(2.5) rotate(-15deg); opacity: 0; }
+            60% { transform: scale(0.9) rotate(-3deg); opacity: 1; }
+            100% { transform: scale(1) rotate(-3deg); opacity: 1; }
+        }
+
+        .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+        .pt-safe { padding-top: env(safe-area-inset-top); }
+    </style>
+</head>
+<body class="font-body custom-scrollbar antialiased selection:bg-mustard selection:text-ink" ontouchstart="">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+        
+        // --- CONFIGURATION: Content Links ---
+        const CONTACT_LINKS = {
+            instagram: "https://www.instagram.com/page_trotter_academy?igsh=MWp2ZDBzamw1dXdxbQ==",
+            whatsapp: "https://wa.me/qr/F5OWSFRZ4ME2K1",
+            email: "mailto:raihanaktarwh@gmail.com",
+            meet: "https://meet.google.com/vzy-vzpx-qog",
+            instructor: "https://i.postimg.cc/gr9VGP59/raiha-cv.png"
+        };
+
+        // --- STUDENT DATABASE ---
+        const STUDENT_DATABASE = {
+            "PTARBU888": { name: "Ayesha", docLink: "https://docs.google.com/document/d/1Q5OXNo4354Ok6OlLzQ2qTriKnoEo97Xu6F62tzH1b84/edit?usp=sharing", folderLink: "https://drive.google.com/drive/folders/1Bm-meXDBvNmpRPoMFoWnKqQoMJqQWRBm?usp=sharing" },
+            "PTARBU121": { name: "Mumtahina", docLink: "https://docs.google.com/document/d/1cN_XNXWhNST1W1JSS9R0vgl4d1JJ7fIm2FNoPjtqtG8/edit?usp=sharing", folderLink: "https://drive.google.com/drive/folders/1tE94X9f4xuMj6Y7bcGKj9MHJ3LaUW3jV?usp=sharing" },
+            "PTARBU320": { name: "Kaif", docLink: "https://docs.google.com/document/d/1r8tduR9MLeyIrAQIsrHlDr90-US6YYDghGvOzJTwlqA/edit?usp=sharing", folderLink: "https://drive.google.com/drive/folders/1TCHM1WHpeOMNDzIgegyTRe9o0UgUR9_t?usp=sharing" },
+            "PTARBU855": { name: "Fajlul", docLink: "https://docs.google.com/document/d/1W52wh19rvQR-gRSVjeq5e8BcqHtQar5gR-yr7MfzTqU/edit?usp=sharing", folderLink: "https://drive.google.com/drive/folders/1DtzcEoML2-r3qFRh8zWAf9vnqpsmC5pA?usp=sharing" },
+			"PTARBU020": { name: "Sumaiya", docLink: "https://docs.google.com/document/d/1W52wh19rvQR-gRSVQar5gR-yr7MfzTqU/edit?usp=sharing", folderLink: "https://drive.google.com/drive/folders/1BFQXH9LwT8kcg19ziLPHuRg0CsUOUtqm?usp=sharing" },
+            "PTARBU006": { name: "G. Rosul", docLink: "https://docs.google.com/document/d/1W52wh19rvQR-gRSVjeqr5gR-yr7MfzTqU/edit?usp=sharing", folderLink: "https://drive.google.com/drive/folders/1mVhinVu6jTnVBbF6xe_uVnyzjaEkuV13?usp=sharing" },
+            "PTARBU411": { name: "Anisha", docLink: "https://docs.google.com/document/d/14vkGg91-54CpT9vDrUpHAgU5uZGm-m6t7FpDcpulnG0/edit?usp=sharing", folderLink: "https://drive.google.com/drive/folders/1WhQQ9fT67ZXNVon6pfsLuF9uKsUoJJhg?usp=sharing" }
+        };
+
+        // --- MATERIALS BAR DATA ---
+        const materialLinks = [
+            { title: "R.B.U. PG SEM 1", link: "https://ishortn.ink/PTA_RBU_SEM1_DOCUMENT_MATERIALS", icon: "fa-university" },
+            { title: "MULTIMEDIA", link: "https://ishortn.ink/PTA_multimedia_Resources", icon: "fa-play-circle" }
+        ];
+
+        // --- ACADEMIC FEATURES DATA (Courses) ---
+        const academicFeatures = [
+            { id: 'grad-courses', title: "W.B.S.U. UG SEM ONE CLASSES", description: "Comprehensive B.A. Honours. Now offering: W.B.S.U. UG SEMESTER ONE ONLINE CLASSES.", icon: "fa-graduation-cap", link: "#graduation", brochure: "https://ishortn.ink/PageTrotterAcademy_WBSU" },
+            { id: 'post-grad', title: "R.B.U. PG SEM ONE CLASSES", description: "Advanced M.A. programs. Now offering: R.B.U. PG SEMESTER ONE ONLINE CLASSES.", icon: "fa-user-graduate", link: "#post-grad", brochure: "https://ishortn.ink/PageTrotterAcademy_RBU" },
+            { id: 'guidance', title: "GUIDANCE COURSES OFFERED", description: "Personalized mentorship and career counseling for students.", icon: "fa-compass", link: "#guidance", brochure: "https://ishortn.ink/JFB3ioxVs" },
+            { id: 'ugc-net', title: "UGC-NET / GATE / SET COURSE", description: "Specialized coaching including NET/SET/GATE ONLINE CLASSES.", icon: "fa-certificate", link: "#ugc-net", brochure: "https://ishortn.ink/JcMSjkBun" }
+        ];
+
+        // --- INTERACTIVE HISTORY MODULES DATA ---
+        const historyModules = [
+            { id: 1, title: "Old English Period", file: "old english.html", icon: "fa-scroll" },
+            { id: 2, title: "Middle English Period", file: "middle  english.html", icon: "fa-chess-rook" },
+            { id: 3, title: "Renaissance Period", file: "resniassance.html", icon: "fa-theater-masks" },
+            { id: 4, title: "Neoclassical Period", file: "neoclassical.html", icon: "fa-feather-alt" },
+            { id: 5, title: "Romantic Period", file: "romantic.html", icon: "fa-leaf" },
+            { id: 6, title: "Victorian Period", file: "vic.html", icon: "fa-train" },
+            { id: 7, title: "Modern Period", file: "modern.html", icon: "fa-fighter-jet" },
+            { id: 8, title: "Postmodern Period", file: "post modern.html", icon: "fa-cube" }
+        ];
+
+        // --- MASTERCLASS SERIES DATA ---
+        const masterclassSeries = [
+            { title: "A Valediction", file: "a valedinction.html", type: "Poem", icon: "fa-feather-alt" },
+            { title: "Andrea del Sarto", file: "andrea del sarto.html", type: "Poem", icon: "fa-feather-alt" },
+            { title: "Dover Beach", file: "dover baech.html", type: "Poem", icon: "fa-feather-alt" },
+            { title: "Dunciad", file: "dunciad.html", type: "Poem", icon: "fa-feather-alt" },
+            { title: "Ode on a Grecian Urn", file: "ode on a gracian urn.html", type: "Poem", icon: "fa-feather-alt" },
+            { title: "Paradise Lost Book IX", file: "paradise lost book ix.html", type: "Poem", icon: "fa-feather-alt" },
+            { title: "Porphyria's Lover", file: "porphyria's lover.html", type: "Poem", icon: "fa-feather-alt" },
+            { title: "The Garden", file: "the garden.html", type: "Poem", icon: "fa-feather-alt" },
+            { title: "The Good Morrow", file: "THE GOOD MORROW.html", type: "Poem", icon: "fa-feather-alt" },
+            { title: "To a Skylark", file: "to a skylark.html", type: "Poem", icon: "fa-feather-alt" },
+            { title: "To His Coy Mistress", file: "to his coy mistress.html", type: "Poem", icon: "fa-feather-alt" },
+            { title: "To Marguerite", file: "to marguerite.html", type: "Poem", icon: "fa-feather-alt" },
+            { title: "When I Have Fear", file: "when i have fear.html", type: "Poem", icon: "fa-feather-alt" },
+            { title: "Written in Dejection", file: "written in dejection.html", type: "Poem", icon: "fa-feather-alt" },
+            { title: "Antony and Cleopatra", file: "Antony and Cleopatra.html", type: "Drama", icon: "fa-theater-masks" },
+            { title: "Beggar's Opera", file: "beggar's opera.html", type: "Drama", icon: "fa-theater-masks" },
+            { title: "Doctor Faustus", file: "doctor faustus.html", type: "Drama", icon: "fa-theater-masks" },
+            { title: "Battle of Books", file: "battle of books.html", type: "Novel", icon: "fa-book" },
+            { title: "Mayor of Casterbridge", file: "mayor of casterbridge.html", type: "Novel", icon: "fa-book" },
+            { title: "Oroonko", file: "oroonko.html", type: "Novel", icon: "fa-book" },
+            { title: "Pamela", file: "PAMELA.html", type: "Novel", icon: "fa-book" },
+            { title: "Robinson Crusoe", file: "robinson crusoe.html", type: "Novel", icon: "fa-book" },
+            { title: "Sense and Sensibility", file: "SENSE and sensibility.html", type: "Novel", icon: "fa-book" },
+            { title: "Wuthering Heights", file: "wuthering heights.html", type: "Novel", icon: "fa-book" },
+            { title: "Imperfect Sympathies", file: "imperfect symapthies.html", type: "Non-Fiction", icon: "fa-pen-nib" },
+            { title: "Sir Roger at Church", file: "SIR ROGER AT CHURCH.html", type: "Non-Fiction", icon: "fa-pen-nib" },
+            { title: "Sir Roger at Home", file: "sir roger at home.html", type: "Non-Fiction", icon: "fa-pen-nib" },
+            { title: "Two Races of Men", file: "two races of men.html", type: "Non-Fiction", icon: "fa-pen-nib" }
+        ];
+
+        // --- SUGGESTION DATA ---
+        const suggestionLinks = [
+            { title: "RBU SEM 1 (2025-26)", link: "https://drive.google.com/drive/folders/1Dg0LKckKAQmxoacrZ7CLj4sMdjDPG-Wi?usp=sharing", icon: "fa-lightbulb" }
+        ];
+
+        // --- COMPONENTS ---
+
+        const LiteraryBackground = () => {
+            const [quoteString, setQuoteString] = useState('');
+
+            useEffect(() => {
+                const quoteSets = [
+                    "“To be, or not to be, that is the question.” — Shakespeare • “It was the best of times, it was the worst of times...” — Dickens • “All the world's a stage, and all the men and women merely players.” — Shakespeare • “I wandered lonely as a cloud...” — Wordsworth • “Water, water, everywhere, nor any drop to drink.” — Coleridge • “Two roads diverged in a wood, and I—I took the one less traveled by.” — Frost • "
+                ];
+                setQuoteString(quoteSets[0].repeat(2));
+            }, []);
+
+            return (
+                <div className="absolute inset-0 overflow-hidden pointer-events-none select-none flex items-center opacity-[0.04] dark:opacity-[0.05] z-0">
+                    <div className="whitespace-nowrap font-body italic text-5xl md:text-6xl text-paper animate-scroll font-bold flex">
+                        <span>{quoteString}</span>
+                        <span>{quoteString}</span>
+                    </div>
+                </div>
+            );
+        };
+
+        const FooterLiteraryBackground = () => {
+            const [selectedSet, setSelectedSet] = useState('');
+
+            useEffect(() => {
+                const sets = ["Hamlet • Pride and Prejudice • Macbeth • Jane Eyre • Wuthering Heights • Othello • King Lear • A Tale of Two Cities • Emma • Sense and Sensibility • "];
+                setSelectedSet(sets[0].repeat(30));
+            }, []);
+            
+            return (
+                <div className="absolute inset-0 overflow-hidden pointer-events-none select-none z-0 flex items-center justify-center opacity-[0.07] dark:opacity-[0.05]">
+                    <div className="font-body text-xl md:text-2xl font-bold text-center leading-snug w-[120%] h-[120%] -rotate-2 scale-110 flex items-center justify-center text-paper">
+                        {selectedSet}
+                    </div>
+                </div>
+            );
+        };
+
+        const LoadingScreen = () => {
+            const [text, setText] = useState('');
+            const fullText = "PAGE TROTTER ACADEMY";
+            
+            useEffect(() => {
+                let i = 0;
+                const timer = setInterval(() => {
+                    setText(fullText.slice(0, i));
+                    i++;
+                    if (i > fullText.length) clearInterval(timer);
+                }, 75); 
+                return () => clearInterval(timer);
+            }, []);
+
+            return (
+                <div className="fixed inset-0 z-[100] bg-parchment dark:bg-[#1c1c1c] flex flex-col items-center justify-center text-center px-6 transition-opacity duration-500">
+                    <div className="absolute inset-0 opacity-[0.04] dark:opacity-[0.03] pointer-events-none" style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='1'/%3E%3C/svg%3E")` }}></div>
+                    
+                    <div className="relative z-10 flex flex-col items-center">
+                        <div className="w-20 h-20 border-4 border-ink dark:border-darkink bg-mustard flex items-center justify-center mb-8 transform opacity-0 animate-[stamp_0.6s_cubic-bezier(0.25,1,0.5,1)_0.2s_forwards] shadow-[6px_6px_0_#1a1a1a] dark:shadow-[6px_6px_0_#e6dfd3]">
+                            <i className="fas fa-graduation-cap text-4xl text-ink"></i>
+                        </div>
+                        
+                        <div className="flex flex-col items-center justify-center">
+                            <p className="font-ray text-base sm:text-lg font-bold tracking-[0.2em] uppercase text-terracotta mb-2 opacity-0 animate-[fade-in_1s_ease-out_0.5s_forwards]">Welcome to</p>
+                            <div className="h-16 flex items-center justify-center">
+                                <h1 className="font-ray text-3xl sm:text-4xl md:text-5xl font-bold tracking-[0.15em] text-ink dark:text-darkink ray-title flex items-center">
+                                    {text}<span className="animate-pulse w-1.5 h-8 md:h-10 bg-terracotta ml-1.5"></span>
+                                </h1>
+                            </div>
+                        </div>
+                        
+                        <div className="opacity-0 animate-[fade-in_1s_ease-out_1.8s_forwards] mt-6 flex flex-col items-center">
+                            <div className="w-12 h-0.5 bg-ink/20 dark:bg-darkink/20 mb-3"></div>
+                            <p className="font-ray italic text-base md:text-lg text-terracotta font-bold tracking-widest lowercase">
+                                regards, Raihan Sir
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        const SectionHeader = ({ title, subtitle, icon, rightElement }) => (
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 border-b-4 border-ink pb-2 dark:border-darkink gap-4">
+                <div>
+                    <h2 className="font-ray text-2xl md:text-3xl font-bold text-ink dark:text-darkink uppercase tracking-wider flex items-center gap-3">
+                        <i className={`fas ${icon} text-terracotta`}></i> {title}
+                    </h2>
+                    {subtitle && <p className="font-body text-sm font-semibold italic text-ink/70 dark:text-darkink/70 mt-1">{subtitle}</p>}
+                </div>
+                {rightElement && <div>{rightElement}</div>}
+            </div>
+        );
+
+        const LockedOverlay = ({ children, isLocked, onUnlockClick }) => {
+            if (!isLocked) return <>{children}</>;
+            
+            return (
+                <div className="relative w-full rounded-sm overflow-hidden border-2 border-ink dark:border-darkink bg-parchment dark:bg-darkpaper min-h-[220px]">
+                    {/* Blurred Background with visible silhouettes */}
+                    <div className="filter blur-[4px] opacity-60 dark:opacity-40 grayscale-[0.2] select-none pointer-events-none p-4 pb-8 transition-all duration-500">
+                        {children}
+                    </div>
+                    
+                    {/* Restricted Stamp Overlay */}
+                    <div className="absolute inset-0 z-10 flex flex-col items-center justify-center p-2 sm:p-4 text-center bg-paper/50 dark:bg-black/50 backdrop-blur-[2px]">
+                        <div className="w-10 h-10 sm:w-12 sm:h-12 border-2 border-ink dark:border-darkink bg-mustard flex items-center justify-center text-xl sm:text-2xl text-ink mb-3 shadow-[2px_2px_0_#1a1a1a] transform -rotate-3">
+                            <i className="fas fa-lock"></i>
+                        </div>
+                        
+                        <div className="bg-paper dark:bg-darkpaper p-2 sm:p-3 border-2 border-ink dark:border-darkink shadow-[2px_2px_0_#1a1a1a] dark:shadow-[2px_2px_0_#e6dfd3] mx-2 max-w-sm">
+                            <p className="font-ray text-ink dark:text-darkink text-[9px] sm:text-[10px] font-bold leading-tight uppercase tracking-wider">
+                                Restricted Section. Log in with your student code to access study materials, suggestions, and interactive modules.
+                            </p>
+                        </div>
+                        
+                        <button 
+                            onClick={onUnlockClick} 
+                            className="mt-4 border-2 border-ink dark:border-darkink bg-terracotta text-paper hover:bg-ink hover:text-paper font-ray font-bold text-[10px] sm:text-xs uppercase tracking-widest px-4 py-2 sm:px-5 sm:py-2.5 shadow-[2px_2px_0_#1a1a1a] transition-all active:translate-y-1 active:shadow-none dark:shadow-[2px_2px_0_#e6dfd3] flex items-center gap-2"
+                        >
+                            <i className="fas fa-key"></i> Log In
+                        </button>
+                    </div>
+                </div>
+            );
+        };
+
+        const MaterialCard = ({ item, index }) => {
+            const rayPalettes = ['bg-bengalblue text-paper border-ink', 'bg-terracotta text-paper border-ink', 'bg-mustard text-ink border-ink', 'bg-forest text-paper border-ink'];
+            const paletteClass = rayPalettes[index % rayPalettes.length];
+
+            return (
+                <a href={item.link} target="_blank" rel="noopener noreferrer" className="block group animate-fade-in" style={{ animationDelay: `${index * 100}ms` }}>
+                    <div className="ray-card p-5 flex flex-col items-center justify-center text-center gap-3 bg-paper dark:bg-darkpaper h-full hover:bg-black/5 active:bg-black/5 dark:hover:bg-white/5 dark:active:bg-white/5 transition-colors">
+                        <div className={`w-12 h-12 border-2 ${paletteClass} flex items-center justify-center transform group-hover:${index % 2 === 0 ? '-rotate-3' : 'rotate-3'} group-active:${index % 2 === 0 ? '-rotate-3' : 'rotate-3'} transition-transform shrink-0`}>
+                            <i className={`fas ${item.icon} text-xl`}></i>
+                        </div>
+                        <h4 className="font-ray text-sm md:text-base font-bold uppercase tracking-wide text-ink dark:text-darkink">{item.title}</h4>
+                        <span className="text-[10px] text-ink/50 dark:text-darkink/50 uppercase tracking-wider font-bold group-hover:text-terracotta group-active:text-terracotta transition-colors mt-auto">View Material</span>
+                    </div>
+                </a>
+            );
+        };
+
+        const VintageModuleCard = ({ module, index }) => {
+            const borderColors = ['border-l-bengalblue', 'border-l-terracotta', 'border-l-forest', 'border-l-mustard'];
+            const bColor = borderColors[(index || 0) % borderColors.length];
+
+            return (
+                <a href={module.file} className="block group active:scale-[0.98] transition-transform animate-fade-in">
+                    <div className={`ray-card p-5 h-full flex flex-col justify-between bg-paper dark:bg-darkpaper border-l-8 ${bColor} hover:bg-black/5 active:bg-black/5 dark:hover:bg-white/5 dark:active:bg-white/5 transition-colors`}>
+                        <div>
+                            <div className="flex items-start justify-between mb-4">
+                                <div className="w-10 h-10 border-2 border-ink dark:border-darkink bg-paper dark:bg-darkpaper flex items-center justify-center transform group-hover:scale-110 group-active:scale-110 transition-transform">
+                                    <i className={`fas ${module.icon} text-xl text-ink dark:text-darkink`}></i>
+                                </div>
+                                <div className="font-ray text-[10px] font-bold uppercase tracking-widest text-ink dark:text-darkink border-2 border-ink dark:border-darkink px-2 py-1 bg-mustard shadow-[2px_2px_0_#1a1a1a] dark:text-ink">
+                                    Mod {module.id}
+                                </div>
+                            </div>
+                            <h3 className="font-ray text-lg font-bold text-ink dark:text-darkink mb-1 uppercase tracking-wide group-hover:text-terracotta group-active:text-terracotta transition-colors">
+                                {module.title}
+                            </h3>
+                        </div>
+                        <div className="flex items-center text-[10px] font-bold text-ink dark:text-darkink uppercase tracking-wider group-hover:text-terracotta group-active:text-terracotta transition-colors mt-4 pt-3 border-t-2 border-ink/10 dark:border-darkink/10">
+                            <span>Open Module</span>
+                            <i className="fas fa-chevron-right ml-2 text-[8px]"></i>
+                        </div>
+                    </div>
+                </a>
+            );
+        };
+
+        const VintageCompactCard = ({ item, index }) => {
+            const borderColors = ['border-l-bengalblue', 'border-l-forest', 'border-l-mustard', 'border-l-terracotta'];
+            const bColor = borderColors[index % borderColors.length];
+
+            return (
+                <a href={item.file} className="block group active:scale-[0.98] transition-transform animate-fade-in" style={{ animationDelay: `${index * 50}ms` }}>
+                    <div className={`ray-card p-3 flex items-center gap-3 bg-paper dark:bg-darkpaper hover:bg-black/5 dark:hover:bg-white/5 transition-colors border-l-4 ${bColor}`}>
+                        <div className="w-8 h-8 border-2 border-ink dark:border-darkink bg-mustard flex justify-center items-center shrink-0 group-hover:bg-terracotta transition-colors">
+                            <i className={`fas ${item.icon} text-ink group-hover:text-paper text-xs`}></i>
+                        </div>
+                        <div className="flex-grow min-w-0">
+                            <h4 className="font-ray font-bold text-xs text-ink dark:text-darkink uppercase tracking-tight truncate">{item.title}</h4>
+                            <span className="font-body text-[9px] font-bold text-ink/60 dark:text-darkink/60 uppercase tracking-widest">{item.type}</span>
+                        </div>
+                        <i className="fas fa-arrow-right text-ink/40 dark:text-darkink/40 group-hover:text-ink dark:group-hover:text-darkink transition-colors text-[10px]"></i>
+                    </div>
+                </a>
+            );
+        };
+
+        const FeatureCard = ({ feature, index }) => {
+            const bColors = ['border-t-forest', 'border-t-bengalblue', 'border-t-terracotta', 'border-t-mustard'];
+            const topBorder = bColors[index % bColors.length];
+            
+            return (
+                <div className="block group h-full flex flex-col animate-fade-in" style={{ animationDelay: `${index * 100}ms` }}>
+                    <a href={feature.link} onClick={(e) => {
+                         if(feature.link.startsWith('#')) {
+                            e.preventDefault();
+                            alert(`The "${feature.title}" section is coming soon!`);
+                        }
+                    }} className="flex-grow">
+                        <div className={`ray-card h-full p-6 bg-paper dark:bg-darkpaper border-t-8 ${topBorder} flex flex-col justify-between hover:-translate-y-1 active:-translate-y-1 transition-transform`}>
+                            <div>
+                                <div className="flex items-center justify-between mb-6 border-b-2 border-ink dark:border-darkink pb-4">
+                                    <div className="w-12 h-12 border-2 border-ink dark:border-darkink bg-paper dark:bg-darkpaper flex items-center justify-center transform group-hover:-rotate-6 group-active:-rotate-6 transition-transform">
+                                        <i className={`fas ${feature.icon} text-xl text-ink dark:text-darkink`}></i>
+                                    </div>
+                                    <i className="fas fa-arrow-right text-ink/50 dark:text-darkink/50 group-hover:text-ink group-active:text-ink dark:group-hover:text-darkink dark:group-active:text-darkink transition-colors"></i>
+                                </div>
+                                <h3 className="font-ray text-lg font-bold text-ink dark:text-darkink mb-3 uppercase tracking-wide leading-tight group-hover:text-terracotta group-active:text-terracotta transition-colors">
+                                    {feature.title}
+                                </h3>
+                                <p className="font-body text-ink/80 dark:text-darkink/80 text-sm leading-relaxed mb-4 font-medium">
+                                    {feature.description}
+                                </p>
+                            </div>
+                            <div className="mt-auto pt-4 flex items-center justify-between">
+                                <span className="font-ray text-xs font-bold uppercase tracking-widest text-ink/60 dark:text-darkink/60 group-hover:text-terracotta group-active:text-terracotta transition-colors">
+                                    Explore
+                                </span>
+                                {feature.brochure && (
+                                    <a href={feature.brochure} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="z-20 border-2 border-ink bg-mustard text-ink hover:bg-ink active:bg-ink hover:text-mustard active:text-mustard font-ray font-bold text-[10px] uppercase tracking-widest px-3 py-1.5 shadow-[2px_2px_0_#1a1a1a] transition-all active:shadow-none inline-flex items-center gap-1.5">
+                                        <i className="fas fa-download"></i> Brochure
+                                    </a>
+                                )}
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            );
+        };
+
+        const ContactCard = ({ icon, prefix, title, link, label, index }) => {
+            const borders = ['border-l-bengalblue', 'border-l-forest', 'border-l-terracotta', 'border-l-mustard'];
+            const bgColors = ['bg-bengalblue', 'bg-forest', 'bg-terracotta', 'bg-mustard'];
+            const borderCls = borders[index % borders.length];
+            const bgCls = bgColors[index % bgColors.length];
+            const textCls = index === 3 ? 'text-ink' : 'text-paper';
+
+            return (
+                <a href={link} target="_blank" rel="noopener noreferrer" className="block group active:scale-[0.98] transition-transform">
+                    <div className={`ray-card p-5 flex items-center gap-5 border-l-8 ${borderCls} bg-paper dark:bg-darkpaper hover:bg-black/5 active:bg-black/5 dark:hover:bg-white/5 dark:active:bg-white/5 transition-colors h-full`}>
+                        <div className={`w-14 h-14 border-2 border-ink dark:border-darkink ${bgCls} flex justify-center items-center shrink-0 rounded-full group-hover:scale-110 group-active:scale-110 transition-transform`}>
+                            <i className={`${prefix} ${icon} text-2xl ${textCls}`}></i>
+                        </div>
+                        <div>
+                            <h3 className="font-ray text-xl font-bold uppercase tracking-wide text-ink dark:text-darkink">{title}</h3>
+                            <p className="italic font-body text-sm text-ink/80 dark:text-darkink/80 border-b-2 border-ink/20 dark:border-darkink/20 pb-1 mb-1">{label}</p>
+                            <span className="font-bold font-ray text-[10px] uppercase tracking-widest group-hover:text-terracotta group-active:text-terracotta transition-colors text-ink dark:text-darkink flex items-center">Connect <i className="fas fa-arrow-right ml-1"></i></span>
+                        </div>
+                    </div>
+                </a>
+            );
+        };
+
+        const StudentPortal = ({ loggedInStudent, onLogin, onLogout }) => {
+            const [loginInput, setLoginInput] = useState("");
+            const [loginError, setLoginError] = useState("");
+
+            const handleSubmit = (e) => {
+                e.preventDefault();
+                const code = loginInput.trim().toUpperCase();
+                const success = onLogin(code);
+                if (success) {
+                    setLoginError("");
+                    setLoginInput("");
+                } else {
+                    setLoginError("Invalid student code. Please try again.");
+                }
+            };
+
+            if (loggedInStudent) {
+                return (
+                    <div className="ray-card bg-paper dark:bg-darkpaper p-6 sm:p-8 animate-fade-in max-w-4xl mx-auto border-t-8 border-t-forest">
+                        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 mb-8 border-b-4 border-ink dark:border-darkink pb-6">
+                            <div>
+                                <h3 className="font-ray text-2xl sm:text-3xl font-bold text-ink dark:text-darkink mb-2 uppercase tracking-wide">Welcome back, {loggedInStudent.name}!</h3>
+                                <p className="text-forest dark:text-mustard text-sm font-bold font-ray uppercase tracking-widest flex items-center mb-3">
+                                    <i className="fas fa-shield-check mr-2"></i> Secure Sections Unlocked
+                                </p>
+                                
+                                <div className="bg-mustard/20 p-3 sm:p-4 border-2 border-ink dark:border-darkink inline-block shadow-[4px_4px_0_#1a1a1a] dark:shadow-[4px_4px_0_#e6dfd3]">
+                                    <p className="font-ray text-ink dark:text-darkink text-xs sm:text-sm font-bold uppercase tracking-wide flex items-center">
+                                        <i className="fas fa-unlock-alt text-terracotta mr-2 text-lg"></i>
+                                        Full website access granted. Explore home page sections.
+                                    </p>
+                                </div>
+                            </div>
+                            <button onClick={onLogout} className="border-2 border-ink dark:border-darkink bg-paper dark:bg-darkpaper text-ink dark:text-darkink hover:bg-terracotta hover:text-paper active:bg-terracotta active:text-paper font-ray font-bold text-xs uppercase tracking-widest px-4 py-2 shadow-[2px_2px_0_#1a1a1a] dark:shadow-[2px_2px_0_#e6dfd3] transition-all active:translate-y-1 active:shadow-none flex items-center gap-2 shrink-0">
+                                <i className="fas fa-sign-out-alt"></i> Logout
+                            </button>
+                        </div>
+                        
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <a href={loggedInStudent.docLink} target="_blank" rel="noopener noreferrer" className="block group active:scale-[0.98] transition-transform">
+                                <div className="border-4 border-ink dark:border-darkink p-6 bg-paper dark:bg-darkpaper hover:bg-black/5 dark:hover:bg-white/5 transition-colors flex flex-col items-center text-center gap-4 h-full shadow-[4px_4px_0_#1a1a1a] dark:shadow-[4px_4px_0_#e6dfd3]">
+                                    <div className="w-16 h-16 border-2 border-ink dark:border-darkink bg-bengalblue flex items-center justify-center text-2xl group-hover:scale-110 transition-transform text-paper">
+                                        <i className="fas fa-chart-line"></i>
+                                    </div>
+                                    <span className="font-ray font-bold text-ink dark:text-darkink uppercase tracking-wide">Track Your Fees & Scores</span>
+                                </div>
+                            </a>
+                            <a href={loggedInStudent.folderLink} target="_blank" rel="noopener noreferrer" className="block group active:scale-[0.98] transition-transform">
+                                <div className="border-4 border-ink dark:border-darkink p-6 bg-paper dark:bg-darkpaper hover:bg-black/5 dark:hover:bg-white/5 transition-colors flex flex-col items-center text-center gap-4 h-full shadow-[4px_4px_0_#1a1a1a] dark:shadow-[4px_4px_0_#e6dfd3]">
+                                    <div className="w-16 h-16 border-2 border-ink dark:border-darkink bg-forest flex items-center justify-center text-2xl group-hover:scale-110 transition-transform text-paper">
+                                        <i className="fas fa-folder-open"></i>
+                                    </div>
+                                    <span className="font-ray font-bold text-ink dark:text-darkink uppercase tracking-wide">Access Your Folder</span>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                );
+            }
+
+            return (
+                <div className="ray-card bg-paper dark:bg-darkpaper p-6 sm:p-8 max-w-md mx-auto animate-fade-in border-t-8 border-t-terracotta">
+                    <div className="text-center mb-8">
+                        <div className="w-16 h-16 border-4 border-ink dark:border-darkink bg-mustard flex items-center justify-center text-3xl text-ink mx-auto mb-4 shadow-[4px_4px_0_#1a1a1a] transform -rotate-3">
+                            <i className="fas fa-user-lock"></i>
+                        </div>
+                        <h3 className="font-ray text-2xl font-bold text-ink dark:text-darkink mb-2 uppercase tracking-wide">Log In</h3>
+                        <p className="font-body text-ink/80 dark:text-darkink/80 text-sm font-medium italic">Enter your unique code to unlock Study Materials, Masterclasses, and Dashboard.</p>
+                    </div>
+                    
+                    <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+                        <div>
+                            <input 
+                                type="text" 
+                                placeholder="ENTER CODE" 
+                                value={loginInput}
+                                onChange={(e) => setLoginInput(e.target.value)}
+                                className="w-full bg-paper dark:bg-darkpaper border-4 border-ink dark:border-darkink px-4 py-3 text-ink dark:text-darkink placeholder-ink/40 dark:placeholder-darkink/40 focus:outline-none focus:bg-mustard/10 transition-colors text-center uppercase font-ray font-bold tracking-widest text-lg shadow-[4px_4px_0_#1a1a1a] dark:shadow-[4px_4px_0_#e6dfd3]"
+                                required
+                            />
+                            {loginError && <p className="font-body text-terracotta text-xs mt-3 text-center font-bold animate-fade-in-simple italic"><i className="fas fa-exclamation-circle mr-1"></i> {loginError}</p>}
+                        </div>
+                        <button type="submit" className="w-full border-2 border-ink dark:border-darkink bg-terracotta text-paper hover:bg-ink hover:text-paper font-ray font-bold text-sm uppercase tracking-widest py-3 shadow-[4px_4px_0_#1a1a1a] transition-all active:translate-y-1 active:shadow-[2px_2px_0_#1a1a1a] dark:shadow-[4px_4px_0_#e6dfd3] mt-2">
+                            Unlock Access
+                        </button>
+                    </form>
+                </div>
+            );
+        };
+
+        const App = () => {
+            const [isLoading, setIsLoading] = useState(true);
+            const [isMenuOpen, setIsMenuOpen] = useState(false);
+            const [showTopBtn, setShowTopBtn] = useState(false);
+            const [isPortalOpen, setIsPortalOpen] = useState(false);
+            const [isCvModalOpen, setIsCvModalOpen] = useState(false);
+            const [loggedInStudent, setLoggedInStudent] = useState(null);
+            const [isDark, setIsDark] = useState(false);
+            const [scrollProgress, setScrollProgress] = useState(0);
+
+            useEffect(() => {
+                const timer = setTimeout(() => setIsLoading(false), 3200);
+                
+                const savedId = localStorage.getItem("pta_student_id");
+                if (savedId && STUDENT_DATABASE[savedId]) {
+                    setLoggedInStudent(STUDENT_DATABASE[savedId]);
+                }
+                
+                return () => clearTimeout(timer);
+            }, []);
+
+            useEffect(() => {
+                const handleScroll = () => {
+                    setShowTopBtn(window.scrollY > 300);
+                    
+                    const totalScroll = document.documentElement.scrollTop;
+                    const windowHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                    if (windowHeight > 0) {
+                        setScrollProgress((totalScroll / windowHeight) * 100);
+                    }
+                };
+                window.addEventListener('scroll', handleScroll);
+                return () => window.removeEventListener('scroll', handleScroll);
+            }, []);
+
+            const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+            const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
+
+            const handleLogin = (code) => {
+                if (STUDENT_DATABASE[code]) {
+                    setLoggedInStudent(STUDENT_DATABASE[code]);
+                    localStorage.setItem("pta_student_id", code); 
+                    return true;
+                }
+                return false;
+            };
+
+            const handleLogout = () => {
+                setLoggedInStudent(null);
+                localStorage.removeItem("pta_student_id");
+            };
+
+            const toggleTheme = () => {
+                setIsDark(!isDark);
+                if (!isDark) {
+                    document.documentElement.classList.add('dark');
+                    document.querySelector('meta[name="theme-color"]').setAttribute('content', '#1c1c1c');
+                } else {
+                    document.documentElement.classList.remove('dark');
+                    document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f4ede4');
+                }
+            };
+
+            if (isLoading) return <LoadingScreen />;
+
+            return (
+                <div className="min-h-screen flex flex-col pb-safe relative text-ink dark:text-darkink">
+                    
+                    {/* CV Image Modal Overlay */}
+                    {isCvModalOpen && (
+                        <div className="fixed inset-0 z-[100] bg-ink/90 backdrop-blur-sm flex items-center justify-center p-4 animate-fade-in-simple" onClick={() => setIsCvModalOpen(false)}>
+                            <div className="ray-card bg-paper dark:bg-darkpaper p-2 relative max-w-[95vw] max-h-[90vh] flex flex-col border-4 border-ink dark:border-darkink shadow-[8px_8px_0_#1a1a1a] dark:shadow-[8px_8px_0_#e6dfd3]" onClick={(e) => e.stopPropagation()}>
+                                <div className="flex justify-between items-center border-b-2 border-ink dark:border-darkink pb-2 mb-2 px-2 bg-mustard">
+                                    <h3 className="font-ray font-bold uppercase tracking-wider text-ink text-sm md:text-base">Instructor Profile</h3>
+                                    <button onClick={() => setIsCvModalOpen(false)} className="text-ink hover:text-terracotta active:text-terracotta transition-colors group p-1">
+                                        <i className="fas fa-times text-xl"></i>
+                                    </button>
+                                </div>
+                                <div className="overflow-auto custom-scrollbar flex-grow bg-ink dark:bg-black rounded-sm border-2 border-ink dark:border-darkink">
+                                    <img src={CONTACT_LINKS.instructor} alt="Instructor CV" className="max-w-full h-auto object-contain block mx-auto" />
+                                </div>
+                            </div>
+                        </div>
+                    )}
+
+                    {/* Student Portal Modal Overlay */}
+                    {isPortalOpen && (
+                        <div className="fixed inset-0 z-[80] bg-ink/90 backdrop-blur-sm flex items-center justify-center p-4 animate-fade-in-simple" onClick={() => setIsPortalOpen(false)}>
+                            <div className="relative transform transition-all w-full max-w-4xl" onClick={(e) => e.stopPropagation()}>
+                                <div className="flex justify-end mb-4">
+                                     <button onClick={() => setIsPortalOpen(false)} className="border-2 border-paper bg-mustard text-ink hover:bg-paper hover:text-ink font-ray font-bold text-xs uppercase tracking-widest px-4 py-2 shadow-[2px_2px_0_#fcf9f2] transition-all active:translate-y-1 active:shadow-none flex items-center gap-2">
+                                        <i className="fas fa-times"></i> Close
+                                    </button>
+                                </div>
+                                <StudentPortal 
+                                    loggedInStudent={loggedInStudent} 
+                                    onLogin={handleLogin} 
+                                    onLogout={handleLogout} 
+                                />
+                            </div>
+                        </div>
+                    )}
+
+                    {/* Hamburger Menu Overlay */}
+                    <div className={`fixed inset-0 bg-ink/80 dark:bg-black/80 z-40 transition-opacity duration-300 backdrop-blur-sm ${isMenuOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`} onClick={toggleMenu}></div>
+
+                    {/* Side Drawer */}
+                    <div className={`fixed top-0 right-0 h-full w-64 bg-paper dark:bg-darkpaper border-l-2 border-ink dark:border-darkink z-50 transform transition-transform duration-300 ease-in-out ${isMenuOpen ? 'translate-x-0' : 'translate-x-full'}`}>
+                        <div className="p-4 border-b-2 border-ink dark:border-darkink flex justify-between items-center bg-mustard text-ink pt-safe">
+                            <h2 className="font-ray font-bold text-xl uppercase tracking-wide">Menu</h2>
+                            <button onClick={toggleMenu} className="p-1 border-2 border-ink hover:bg-ink active:bg-ink hover:text-mustard active:text-mustard transition-colors group">
+                                <i className="fas fa-times w-5 h-5 flex items-center justify-center"></i>
+                            </button>
+                        </div>
+                        <nav className="p-4 flex flex-col gap-3 overflow-y-auto custom-scrollbar">
+                            <a href="#" onClick={(e) => { e.preventDefault(); scrollToTop(); toggleMenu(); }} className="flex items-center gap-3 w-full p-2 text-left font-bold font-ray uppercase tracking-wide border-b-2 border-transparent hover:border-ink active:border-ink dark:hover:border-darkink dark:active:border-darkink transition-all group text-ink dark:text-darkink text-lg">
+                                <i className="fas fa-home text-bengalblue dark:text-mustard w-6"></i> Home
+                            </a>
+                            <a href="#" onClick={(e) => { e.preventDefault(); setIsPortalOpen(true); toggleMenu(); }} className="flex items-center gap-3 w-full p-2 text-left font-bold font-ray uppercase tracking-wide border-b-2 border-transparent hover:border-ink active:border-ink dark:hover:border-darkink dark:active:border-darkink transition-all group text-ink dark:text-darkink text-lg">
+                                <i className="fas fa-key text-terracotta w-6"></i> {loggedInStudent ? 'Portal' : 'Log In'}
+                                {loggedInStudent && <i className="fas fa-check-circle text-forest text-sm ml-auto"></i>}
+                            </a>
+                            <a href="#materials-bar" onClick={toggleMenu} className="flex items-center gap-3 w-full p-2 text-left font-bold font-ray uppercase tracking-wide border-b-2 border-transparent hover:border-ink active:border-ink dark:hover:border-darkink dark:active:border-darkink transition-all group text-ink dark:text-darkink text-lg">
+                                <i className="fas fa-book text-forest w-6"></i> Materials
+                            </a>
+                            <a href="#academic-grid" onClick={toggleMenu} className="flex items-center gap-3 w-full p-2 text-left font-bold font-ray uppercase tracking-wide border-b-2 border-transparent hover:border-ink active:border-ink dark:hover:border-darkink dark:active:border-darkink transition-all group text-ink dark:text-darkink text-lg">
+                                <i className="fas fa-university text-mustard w-6"></i> Courses
+                            </a>
+                            <a href="#instructor" onClick={toggleMenu} className="flex items-center gap-3 w-full p-2 text-left font-bold font-ray uppercase tracking-wide border-b-2 border-transparent hover:border-ink active:border-ink dark:hover:border-darkink dark:active:border-darkink transition-all group text-ink dark:text-darkink text-lg">
+                                <i className="fas fa-user-tie text-bengalblue w-6"></i> Instructor
+                            </a>
+                            <a href={CONTACT_LINKS.meet} target="_blank" rel="noopener noreferrer" onClick={toggleMenu} className="flex items-center gap-3 w-full p-2 text-left font-bold font-ray uppercase tracking-wide border-b-2 border-transparent hover:border-ink active:border-ink dark:hover:border-darkink dark:active:border-darkink transition-all group text-ink dark:text-darkink text-lg">
+                                <i className="fas fa-video text-terracotta w-6"></i> Class Link
+                            </a>
+                            <div className="h-0.5 bg-ink/20 dark:bg-darkink/20 my-2"></div>
+                            <a href="#contact" onClick={toggleMenu} className="flex items-center gap-3 w-full p-2 text-left font-bold font-ray uppercase tracking-wide border-b-2 border-transparent hover:border-ink active:border-ink dark:hover:border-darkink dark:active:border-darkink transition-all group text-ink dark:text-darkink text-lg">
+                                <i className="fas fa-address-book text-ink dark:text-darkink w-6"></i> Contact
+                            </a>
+                        </nav>
+                    </div>
+
+                    {/* Header Block with Scroll Progress & Subtle Quotes */}
+                    <header className="bg-ink text-paper sticky top-0 z-30 transition-colors pt-safe relative overflow-hidden">
+                        <LiteraryBackground />
+                        
+                        <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between relative z-10">
+                            <div className="flex items-center gap-3 cursor-pointer group" onClick={scrollToTop}>
+                                <div className="w-10 h-10 border-2 border-paper bg-mustard flex items-center justify-center transform group-hover:-rotate-6 group-active:-rotate-6 transition-transform shrink-0">
+                                    <i className="fas fa-graduation-cap text-ink text-lg"></i>
+                                </div>
+                                <div className="flex flex-col">
+                                    <h1 className="font-ray text-xl sm:text-2xl font-bold tracking-wider uppercase leading-none ray-title mt-1 text-paper">Page Trotter</h1>
+                                    <span className="text-[10px] uppercase tracking-[0.2em] text-mustard font-bold transition-transform group-hover:translate-x-1 group-active:translate-x-1 duration-300">Academy</span>
+                                </div>
+                            </div>
+                            <div className="flex items-center gap-2">
+                                <button onClick={() => setIsPortalOpen(true)} className="hidden sm:flex border-2 border-paper bg-transparent text-paper hover:bg-paper hover:text-ink font-ray font-bold text-[10px] uppercase tracking-widest px-3 py-2 transition-all items-center gap-2 h-10">
+                                    <i className="fas fa-user"></i> {loggedInStudent ? 'Portal' : 'Log In'}
+                                </button>
+                                <button onClick={toggleTheme} className="hover:bg-bengalblue/80 active:bg-bengalblue/80 p-2 rounded-sm border-2 border-transparent hover:border-paper active:border-paper transition-colors group text-paper w-10 h-10 flex justify-center items-center" title="Toggle Theme">
+                                    <i className={isDark ? "fas fa-sun text-lg" : "fas fa-moon text-lg"}></i>
+                                </button>
+                                <button onClick={toggleMenu} className="hover:bg-bengalblue/80 active:bg-bengalblue/80 p-2 rounded-sm border-2 border-transparent hover:border-paper active:border-paper transition-colors group text-paper w-10 h-10 flex justify-center items-center">
+                                    <i className="fas fa-bars text-xl"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        {/* Dynamic Scroll Progress Bar */}
+                        <div className="absolute bottom-0 left-0 h-[4px] bg-terracotta z-20" style={{ width: `${scrollProgress}%` }}></div>
+                    </header>
+
+                    <main className="max-w-7xl mx-auto px-4 sm:px-6 py-8 flex-grow w-full relative z-10">
+                        
+                        {/* Hero Section */}
+                        <div className="text-center py-12 md:py-20 animate-fade-in border-b-2 border-ink dark:border-darkink mb-12 relative overflow-hidden">
+                            <h2 className="font-ray text-xs sm:text-sm font-bold text-terracotta mb-3 tracking-[0.25em] uppercase animate-fade-in">
+                                R.B.U M.A. ENGLISH LITERATURE
+                            </h2>
+                            
+                            <div className="inline-flex items-center gap-2 mb-6 px-4 py-1.5 border-2 border-ink dark:border-darkink bg-paper dark:bg-darkpaper font-ray text-[10px] sm:text-xs font-bold uppercase tracking-widest shadow-[2px_2px_0_#1a1a1a] dark:shadow-[2px_2px_0_#e6dfd3] animate-fade-in" style={{animationDelay: '100ms'}}>
+                                <span className="w-2 h-2 rounded-full bg-mustard animate-pulse border border-ink dark:border-darkink"></span>
+                                Welcome to the Academy
+                            </div>
+                            
+                            <h1 className="font-ray text-5xl sm:text-6xl md:text-7xl font-bold uppercase tracking-tight mb-6 leading-none text-bengalblue dark:text-mustard ray-title drop-shadow-sm" style={{animationDelay: '200ms'}}>
+                                Expand Your <br className="hidden sm:block"/>
+                                Knowledge Horizon
+                            </h1>
+                            
+                            <p className="font-body text-ink/80 dark:text-darkink/80 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed mb-8 font-medium italic animate-fade-in" style={{animationDelay: '300ms'}}>
+                                Your gateway to excellence. Access courses, digital resources, and a vibrant community of learners all in one place.
+                            </p>
+                        </div>
+
+                        {/* SECTION 0: Materials Bar (LOCKED) */}
+                        <div id="materials-bar" className="mb-20 scroll-mt-32">
+                            <SectionHeader 
+                                title="Study Materials" 
+                                icon="fa-book" 
+                                rightElement={loggedInStudent ? <i className="fas fa-unlock text-forest text-xl"></i> : <i className="fas fa-lock text-terracotta text-xl"></i>}
+                            />
+                            <LockedOverlay isLocked={!loggedInStudent} onUnlockClick={() => setIsPortalOpen(true)}>
+                                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+                                    {materialLinks.map((item, index) => (
+                                        <MaterialCard key={index} item={item} index={index} />
+                                    ))}
+                                </div>
+                            </LockedOverlay>
+                        </div>
+
+                        {/* SECTION 1: Interactive Materials & MASTERCLASS */}
+                        <div id="interactive-segment" className="mt-20 scroll-mt-32">
+                            <SectionHeader 
+                                title="Interactive Materials" 
+                                icon="fa-scroll" 
+                                rightElement={loggedInStudent ? <i className="fas fa-unlock text-forest text-xl"></i> : <i className="fas fa-lock text-terracotta text-xl"></i>}
+                            />
+                            <LockedOverlay isLocked={!loggedInStudent} onUnlockClick={() => setIsPortalOpen(true)}>
+                                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+                                    {historyModules.map((module, index) => (
+                                        <VintageModuleCard key={module.id} module={module} index={index} />
+                                    ))}
+                                </div>
+                            </LockedOverlay>
+
+                            <div className="mt-20">
+                                <SectionHeader 
+                                    title="RBU Syllabus Texts Masterclass" 
+                                    icon="fa-feather-alt" 
+                                    rightElement={loggedInStudent ? <i className="fas fa-unlock text-forest text-xl"></i> : <i className="fas fa-lock text-terracotta text-xl"></i>}
+                                />
+                                <LockedOverlay isLocked={!loggedInStudent} onUnlockClick={() => setIsPortalOpen(true)}>
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                                        {masterclassSeries.map((item, index) => (
+                                            <VintageCompactCard key={index} item={item} index={index} />
+                                        ))}
+                                    </div>
+                                </LockedOverlay>
+                            </div>
+                        </div>
+
+                        {/* SECTION 2: Academic Courses Grid (UNLOCKED) */}
+                        <div id="academic-grid" className="mt-24 scroll-mt-32">
+                            <SectionHeader title="Courses Offered" icon="fa-university" />
+                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                                {academicFeatures.map((feature, index) => (
+                                    <FeatureCard key={feature.id} feature={feature} index={index} />
+                                ))}
+                            </div>
+                        </div>
+
+                        {/* SECTION 3: Suggestions (LOCKED) */}
+                        <div id="suggestions" className="mt-24 scroll-mt-32">
+                            <SectionHeader 
+                                title="Curated Suggestions" 
+                                icon="fa-lightbulb" 
+                                rightElement={loggedInStudent ? <i className="fas fa-unlock text-forest text-xl"></i> : <i className="fas fa-lock text-terracotta text-xl"></i>}
+                            />
+                            <LockedOverlay isLocked={!loggedInStudent} onUnlockClick={() => setIsPortalOpen(true)}>
+                                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                    {suggestionLinks.map((item, index) => (
+                                        <MaterialCard key={index} item={item} index={index} />
+                                    ))}
+                                </div>
+                            </LockedOverlay>
+                        </div>
+
+                        {/* SECTION 4: Know Your Instructor (UNLOCKED) */}
+                        <div id="instructor" className="mt-24 scroll-mt-32">
+                            <a href="#" onClick={(e) => { e.preventDefault(); setIsCvModalOpen(true); }} className="block group cursor-pointer active:scale-[0.99] transition-transform">
+                                <div className="ray-card p-6 md:p-8 bg-paper dark:bg-darkpaper relative overflow-hidden transition-all hover:bg-black/5 active:bg-black/5 dark:hover:bg-white/5 dark:active:bg-white/5 border-t-8 border-t-forest">
+                                    <div className="absolute top-0 right-0 w-12 h-12 border-b-4 border-l-4 border-ink dark:border-darkink opacity-20 hidden md:block"></div>
+                                    <div className="flex flex-col md:flex-row items-center gap-6 md:gap-8 relative z-10">
+                                        <div className="w-32 h-32 md:w-48 md:h-48 bg-mustard flex items-center justify-center overflow-hidden border-4 border-ink dark:border-darkink shadow-[4px_4px_0_#1a1a1a] dark:shadow-[4px_4px_0_#e6dfd3] shrink-0 group-hover:-rotate-3 group-active:-rotate-3 transition-transform">
+                                            <img src="https://i.postimg.cc/NGxq2PYw/Screenshot-2026-03-25-130230.png" alt="Raihan Sir" className="w-full h-full object-cover transition-all duration-500" />
+                                        </div>
+                                        <div className="text-center md:text-left flex-grow">
+                                            <div className="flex items-center justify-center md:justify-start gap-3 mb-2 border-b-2 border-ink dark:border-darkink pb-2">
+                                                <h2 className="font-ray text-2xl md:text-3xl font-bold text-ink dark:text-darkink uppercase tracking-wider">Know Your Instructor</h2>
+                                                <span className="border-2 border-ink bg-mustard px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest shadow-[2px_2px_0_#1a1a1a] text-ink shrink-0">CV</span>
+                                            </div>
+                                            <h3 className="font-ray text-xl text-terracotta font-bold mb-3 uppercase tracking-widest mt-2">Raihan Aktar</h3>
+                                            
+                                            <div className="space-y-3 font-body text-ink/80 dark:text-darkink/80 leading-relaxed text-sm md:text-base font-medium text-left">
+                                                <p>Raihan Aktar is a highly accomplished English Literature scholar with First-Class B.A. and M.A. degrees. A proven academic high-achiever, he was a State Rank Holder in his Secondary Exams and scored 94 in Higher Secondary English. He has consecutively qualified <strong>GATE (2025 & 2026)</strong> and <strong>UGC NET (June 2025)</strong>.</p>
+                                                <p>Equipped with strong skills in critical textual analysis, communication, and modern educational technology, Raihan ensures an engaging, highly effective learning environment. He has also presented research at international conferences.</p>
+                                                <p>His deep subject expertise and structured approach make him exceptionally qualified to guide students toward top-tier academic and competitive exam results.</p>
+                                            </div>
+
+                                            <div className="flex flex-wrap justify-center md:justify-start gap-2 mt-6">
+                                                <span className="px-3 py-1 border-2 border-ink dark:border-darkink bg-paper dark:bg-darkpaper text-[10px] sm:text-xs font-ray font-bold uppercase tracking-wider shadow-[2px_2px_0_#1a1a1a] dark:shadow-[2px_2px_0_#e6dfd3]">MA English (1st Class)</span>
+                                                <span className="px-3 py-1 border-2 border-ink dark:border-darkink bg-paper dark:bg-darkpaper text-[10px] sm:text-xs font-ray font-bold uppercase tracking-wider shadow-[2px_2px_0_#1a1a1a] dark:shadow-[2px_2px_0_#e6dfd3]">UGC NET (June 2025)</span>
+                                                <span className="px-3 py-1 border-2 border-ink dark:border-darkink bg-paper dark:bg-darkpaper text-[10px] sm:text-xs font-ray font-bold uppercase tracking-wider shadow-[2px_2px_0_#1a1a1a] dark:shadow-[2px_2px_0_#e6dfd3]">GATE (2025 & 2026)</span>
+                                            </div>
+
+                                            <div className="mt-6 inline-flex items-center font-ray text-[10px] sm:text-xs font-bold uppercase tracking-widest text-ink dark:text-darkink group-hover:text-forest group-active:text-forest transition-colors">
+                                                Click to View Full Profile <i className="fas fa-arrow-right ml-2"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+
+                         {/* Contact Section */}
+                         <div id="contact" className="mt-24 mb-12 scroll-mt-32">
+                            <SectionHeader title="Contact Us" subtitle="Get in touch for details" icon="fa-address-card" />
+                            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                <ContactCard icon="fa-instagram" prefix="fab" title="Instagram" label="Follow for Updates" link={CONTACT_LINKS.instagram} index={0} />
+                                <ContactCard icon="fa-whatsapp" prefix="fab" title="WhatsApp" label="Chat with Us" link={CONTACT_LINKS.whatsapp} index={1} />
+                                <ContactCard icon="fa-envelope" prefix="fas" title="Email" label="Send Inquiry" link={CONTACT_LINKS.email} index={2} />
+                            </div>
+                        </div>
+
+                    </main>
+
+                    {/* Footer Block with Static Literature Background */}
+                    <footer className="mt-16 bg-ink text-paper border-t-8 border-mustard py-12 px-4 pb-safe dark:bg-[#111] dark:border-terracotta transition-colors relative overflow-hidden">
+                        <FooterLiteraryBackground />
+                        
+                        <div className="max-w-7xl mx-auto flex flex-col items-center text-center relative z-10">
+                            <div className="mb-8">
+                                <div className="flex items-center justify-center gap-3 mb-4">
+                                    <i className="fas fa-graduation-cap text-mustard text-3xl"></i>
+                                    <h2 className="font-ray text-2xl font-bold uppercase tracking-widest">PageTrotter Academy</h2>
+                                </div>
+                                <p className="font-body text-paper/70 text-sm max-w-md mx-auto italic">
+                                    Empowering students with quality education and digital resources. Building the leaders of tomorrow.
+                                </p>
+                            </div>
+                            
+                            <div className="border-t-2 border-paper/20 w-full pt-8 text-paper/50 text-xs font-ray uppercase tracking-widest font-bold">
+                                <p>&copy; 2024 PageTrotter Academy. All rights reserved.</p>
+                            </div>
+                        </div>
+                    </footer>
+
+                    {/* Return to Top Button */}
+                    {showTopBtn && (
+                        <button 
+                            onClick={scrollToTop} 
+                            className="fixed bottom-6 right-6 z-40 w-12 h-12 border-2 border-ink bg-mustard text-ink flex items-center justify-center shadow-[4px_4px_0_#1a1a1a] hover:-translate-y-1 active:translate-y-0 active:shadow-[2px_2px_0_#1a1a1a] transition-all dark:border-darkink dark:shadow-[4px_4px_0_#e6dfd3] group animate-fade-in"
+                            aria-label="Return to Top"
+                        >
+                            <i className="fas fa-arrow-up text-xl group-hover:-translate-y-1 group-active:-translate-y-1 transition-transform"></i>
+                        </button>
+                    )}
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
